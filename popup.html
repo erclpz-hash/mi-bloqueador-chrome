@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 280px;
+      margin: 0;
+      padding: 16px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 16px;
+      margin: 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+    .label {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    .domains-box {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 14px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .domains-title {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    li {
+      padding: 2px 0;
+      border-bottom: 1px solid #334155;
+    }
+    li:last-child { border-bottom: none; }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    #toggleBtn {
+      background: #10b981;
+      color: white;
+    }
+    #toggleBtn.paused {
+      background: #ef4444;
+    }
+    #resetBtn {
+      background: #334155;
+      color: #cbd5e1;
+    }
+    #resetBtn:hover { background: #475569; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Mi Bloqueador</h1>
+  </div>
+
+  <div class="stats-grid">
+    <div class="card">
+      <div class="number" id="tabCount">0</div>
+      <div class="label">En esta página</div>
+    </div>
+    <div class="card">
+      <div class="number" id="totalCount">0</div>
+      <div class="label">Total bloqueados</div>
+    </div>
+  </div>
+
+  <div class="domains-box">
+    <div class="domains-title">Dominios bloqueados aquí</div>
+    <ul id="domainList">
+      <li style="color: #64748b;">Ninguno todavía</li>
+    </ul>
+  </div>
+
+  <div class="actions">
+    <button id="toggleBtn">Activo</button>
+    <button id="resetBtn">Reiniciar total</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
